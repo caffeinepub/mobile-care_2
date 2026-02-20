@@ -1,0 +1,15 @@
+{
+  "frontend/src/App.tsx": "Main application component with TanStack Router setup, root layout with Header and Footer, routing for customer status and owner dashboard pages, and theme/language providers.",
+  "frontend/src/contexts/LanguageContext.tsx": "React context for managing bilingual language state (Hindi/English) with localStorage persistence and translation function, now using ES6 imports instead of require().",
+  "frontend/src/i18n/translations.ts": "Complete translation dictionary containing all UI strings in both English and Hindi for the entire application.",
+  "frontend/src/components/Header.tsx": "Header component displaying Mobile Care branding with logo, owner info, WhatsApp contact link, language toggle, and navigation between customer and owner views.",
+  "frontend/src/pages/CustomerStatus.tsx": "Customer-facing page allowing users to search for their repair status by mobile number with detailed repair information display, updated with Tailwind v3 class names.",
+  "frontend/src/pages/OwnerDashboard.tsx": "Owner dashboard with statistics cards and tabbed interface for managing repairs and products with add functionality.",
+  "frontend/src/components/RepairList.tsx": "Comprehensive repair list component with filtering by category/status, search functionality, and status update actions for shop owner, updated with Tailwind v3 class names.",
+  "frontend/src/components/ProductList.tsx": "Product catalog display component with search functionality showing product details including name, category, price, and quantity, updated with Tailwind v3 class names.",
+  "frontend/src/components/AddRepairDialog.tsx": "Modal dialog form for adding new repair records with all required fields including customer info, phone model, problem description, category, date, and cost.",
+  "frontend/src/components/AddProductDialog.tsx": "Modal dialog form for adding new products to the catalog with name, category, price, and quantity fields.",
+  "frontend/src/hooks/useQueries.ts": "React Query hooks for all backend operations including fetching repairs/products and mutations for adding/updating data with automatic cache invalidation.",
+  "frontend/src/index.css": "Global styles with professional blue-themed OKLCH color system optimized for mobile repair shop branding in both light and dark modes.",
+  "frontend/tailwind.config.js": "Tailwind configuration with mobile-first design tokens, professional color palette, enhanced shadows, and touch-friendly sizing for Android devices."
+}

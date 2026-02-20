@@ -1,0 +1,240 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Mobile Care Shop Management App - Frontend Implementation",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Create bilingual language toggle supporting Hindi and English throughout the entire application interface",
+      "acceptanceCriteria": [
+        "Language toggle is accessible from all screens",
+        "All UI text, labels, and messages display in selected language",
+        "Language preference persists across sessions"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/contexts/LanguageContext.tsx",
+          "operation": "create",
+          "description": "Create React context for managing language state (Hindi/English) with persistence to localStorage. Export LanguageProvider component and useLanguage hook for accessing current language and toggle function throughout the app."
+        },
+        {
+          "path": "frontend/src/i18n/translations.ts",
+          "operation": "create",
+          "description": "Create translation dictionary object containing all UI strings in both Hindi and English. Structure translations by feature area (header, repairs, products, status labels, form fields, buttons, etc.) to support all application screens."
+        },
+        {
+          "path": "frontend/src/components/LanguageToggle.tsx",
+          "operation": "create",
+          "description": "Create language toggle button component that switches between Hindi and English. Display current language indicator and allow one-click switching. Use shadcn/ui Button component for consistent styling."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wrap the entire application with LanguageProvider to make language context available throughout the component tree. Ensure language state is initialized from localStorage on app mount."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Display shop header showing 'Mobile Care' shop name, owner name 'Niraj', and WhatsApp contact number 9942874035 prominently at the top of the application",
+      "acceptanceCriteria": [
+        "Shop name 'Mobile Care' is displayed prominently in header",
+        "Owner name 'Niraj' is visible in header",
+        "WhatsApp contact number 9942874035 is clickable and opens WhatsApp",
+        "Header is visible on all screens"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/Header.tsx",
+          "operation": "create",
+          "description": "Create header component displaying 'Mobile Care' shop name with the generated logo image from frontend/public/assets/generated/mobile-care-logo.dim_256x256.png, owner name 'Niraj', WhatsApp contact number 9942874035 as a clickable link (using whatsapp:// or https://wa.me/919942874035 protocol), and the LanguageToggle component. Use bilingual labels from translations context. Style with mobile-first responsive design using Tailwind CSS."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Import and render Header component at the top of the application layout so it appears on all screens. Place Header above the main router outlet or content area."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Implement repair management system with three categories: Display Repair, Hardware, and Software",
+      "acceptanceCriteria": [
+        "Repairs can be categorized as Display Repair, Hardware, or Software",
+        "Categories are filterable and searchable",
+        "Category labels display in both Hindi and English based on selected language"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/types/repair.ts",
+          "operation": "create",
+          "description": "Define TypeScript types for repair categories (Display Repair, Hardware, Software) and repair data structure matching the backend Repair interface. Export RepairCategory union type and Repair interface for use throughout the frontend."
+        },
+        {
+          "path": "frontend/src/components/RepairList.tsx",
+          "operation": "create",
+          "description": "Create repair list component that displays repairs grouped or filtered by category (Display Repair, Hardware, Software). Implement category filter UI using shadcn/ui Select or Tabs components. Show repair cards with customer name, phone model, problem description, status, and cost. Use bilingual category labels from translations context. Fetch repairs using backend getAllRepairs capability."
+        },
+        {
+          "path": "frontend/src/i18n/translations.ts",
+          "operation": "modify",
+          "description": "Add bilingual translations for repair categories: 'Display Repair', 'Hardware', 'Software' in both Hindi and English. Include filter labels and category-related UI text."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Build shop owner interface with full access to add, edit, and view all repair records and manage product catalog",
+      "acceptanceCriteria": [
+        "Shop owner can create new repair entries",
+        "Shop owner can edit existing repair records",
+        "Shop owner can update repair status",
+        "Shop owner can add and manage products",
+        "Shop owner has access to all customer data"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/OwnerDashboard.tsx",
+          "operation": "create",
+          "description": "Create shop owner dashboard page with navigation to repairs management and products management sections. Display summary statistics (total repairs, pending repairs, total products). Use shadcn/ui Card and Tabs components for layout. Include bilingual labels from translations context."
+        },
+        {
+          "path": "frontend/src/components/AddRepairForm.tsx",
+          "operation": "create",
+          "description": "Create form component for adding new repair entries with fields: customer name, mobile number, phone model, problem description, repair date, cost, category (Display Repair/Hardware/Software), and status (Pending/Complete). Use shadcn/ui Form, Input, Select, and Textarea components. Include form validation. Call backend addRepair capability on submission. Use bilingual field labels from translations context."
+        },
+        {
+          "path": "frontend/src/components/EditRepairForm.tsx",
+          "operation": "create",
+          "description": "Create form component for editing existing repair records. Pre-populate fields with current repair data. Allow updating all fields including status toggle between Pending and Complete. Use shadcn/ui Form components. Call backend updateRepairStatus capability and handle status changes. Use bilingual labels from translations context."
+        },
+        {
+          "path": "frontend/src/components/OwnerRepairList.tsx",
+          "operation": "create",
+          "description": "Create owner-specific repair list component showing all repairs with edit and status update actions. Display repairs in shadcn/ui Table or Card layout with action buttons. Include category filtering and search by customer mobile number. Fetch repairs using backend getAllRepairs capability. Link to EditRepairForm for each repair."
+        },
+        {
+          "path": "frontend/src/components/AddProductForm.tsx",
+          "operation": "create",
+          "description": "Create form component for adding products to the catalog with fields: name, category, price, and quantity. Use shadcn/ui Form, Input, and Select components. Call backend addProduct capability on submission. Use bilingual field labels from translations context."
+        },
+        {
+          "path": "frontend/src/components/ProductList.tsx",
+          "operation": "create",
+          "description": "Create product list component displaying all products with name, category, price, and quantity. Use shadcn/ui Table or Card layout. Include edit and quantity update actions for owner view. Fetch products using backend getAllProducts capability. Use bilingual labels from translations context."
+        },
+        {
+          "path": "frontend/src/i18n/translations.ts",
+          "operation": "modify",
+          "description": "Add bilingual translations for owner dashboard UI: form labels (customer name, mobile number, phone model, problem description, repair date, cost, status, product name, category, price, quantity), action buttons (add repair, edit repair, update status, add product), and dashboard section titles."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route for /owner-dashboard pointing to OwnerDashboard page. Integrate routing using React Router. Ensure Header component provides navigation link to owner dashboard."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Build customer interface allowing customers to check their repair status by entering their mobile number",
+      "acceptanceCriteria": [
+        "Customers can search repairs using their mobile number",
+        "Customer view shows repair status, problem description, and estimated completion",
+        "Customers cannot edit or see other customers' data"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/CustomerStatus.tsx",
+          "operation": "create",
+          "description": "Create customer status check page with a search form accepting mobile number input. On submission, fetch all repairs using backend getAllRepairs capability and filter client-side by matching mobile number. Display only repairs matching the entered mobile number with status, problem description, phone model, repair date, and cost. Use shadcn/ui Form, Input, and Card components. Show no-edit view with read-only information. Use bilingual labels from translations context."
+        },
+        {
+          "path": "frontend/src/components/CustomerRepairCard.tsx",
+          "operation": "create",
+          "description": "Create read-only repair card component for customer view displaying repair status (Pending/Complete), problem description, phone model, repair date, and cost. Use shadcn/ui Card and Badge components for status indicator. Include bilingual status labels from translations context. Do not include edit or delete actions."
+        },
+        {
+          "path": "frontend/src/i18n/translations.ts",
+          "operation": "modify",
+          "description": "Add bilingual translations for customer status UI: search prompt ('Enter your mobile number'), status labels (Pending, Complete), field labels (problem description, phone model, repair date, cost), and messages (no repairs found, search instructions)."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route for /customer-status pointing to CustomerStatus page. Set this as the default landing route for customers. Include navigation link in Header component."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Implement product catalog system to add and manage mobile accessories and phones inventory",
+      "acceptanceCriteria": [
+        "Products can be added with name, price, and category",
+        "Product list is viewable and searchable",
+        "Products can be edited and removed",
+        "Product information displays in selected language"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/types/product.ts",
+          "operation": "create",
+          "description": "Define TypeScript types for product data structure matching the backend Product interface. Export Product interface and ProductCategory types for use throughout the frontend."
+        },
+        {
+          "path": "frontend/src/components/EditProductForm.tsx",
+          "operation": "create",
+          "description": "Create form component for editing existing products. Pre-populate fields with current product data (name, category, price, quantity). Use shadcn/ui Form components. Call backend updateProductQuantity capability for quantity changes. Use bilingual labels from translations context."
+        },
+        {
+          "path": "frontend/src/components/ProductList.tsx",
+          "operation": "modify",
+          "description": "Enhance ProductList component with search functionality by product name or category. Add edit action buttons that open EditProductForm. Include category filtering using shadcn/ui Select component. Ensure bilingual display of product categories and labels."
+        },
+        {
+          "path": "frontend/src/i18n/translations.ts",
+          "operation": "modify",
+          "description": "Add bilingual translations for product catalog UI: product form labels, category names (accessories, phones), search placeholder, and action buttons (edit, update quantity, search)."
+        }
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "summary": "Design mobile-responsive interface optimized for Android mobile devices with a professional and clean visual theme appropriate for a mobile repair shop",
+      "acceptanceCriteria": [
+        "Interface works seamlessly on mobile devices",
+        "Touch interactions are smooth and intuitive",
+        "Text is readable on small screens",
+        "Navigation is mobile-friendly",
+        "Design conveys professionalism and trustworthiness suitable for a repair business"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Configure global styles with mobile-first responsive design principles using Tailwind CSS. Define professional color scheme suitable for a repair shop business (trust-building colors like blue, gray, white). Set base font sizes optimized for mobile readability (minimum 16px for body text). Configure touch-friendly spacing and sizing (minimum 44px touch targets). Apply consistent padding and margins for mobile layouts."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Customize Tailwind theme with professional color palette for Mobile Care brand. Define mobile-first breakpoints. Configure spacing scale for touch-friendly interfaces. Add custom font sizes optimized for mobile readability. Set up shadow and border radius tokens for clean, modern UI components."
+        },
+        {
+          "path": "frontend/src/components/Header.tsx",
+          "operation": "modify",
+          "description": "Apply mobile-responsive styles to Header component. Use Tailwind responsive utilities (sm:, md:, lg:) to adjust layout from stacked mobile view to horizontal desktop view. Ensure logo, shop name, owner name, contact number, and language toggle are readable and accessible on small screens. Use appropriate text sizing and spacing for mobile touch interactions."
+        },
+        {
+          "path": "frontend/src/pages/CustomerStatus.tsx",
+          "operation": "modify",
+          "description": "Apply mobile-responsive layout to CustomerStatus page. Use single-column layout for mobile with full-width form elements. Ensure input fields and buttons meet minimum touch target sizes. Add appropriate spacing between elements for comfortable mobile interaction."
+        },
+        {
+          "path": "frontend/src/pages/OwnerDashboard.tsx",
+          "operation": "modify",
+          "description": "Apply mobile-responsive layout to OwnerDashboard page. Stack sections vertically on mobile, use grid or columns on larger screens. Ensure all interactive elements (tabs, buttons, forms) are touch-friendly with adequate sizing and spacing."
+        }
+      ]
+    }
+  ]
+}

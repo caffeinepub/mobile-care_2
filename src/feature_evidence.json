@@ -1,0 +1,145 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-create-bilingual-language-toggle-supporting-hindi-and-english-throughout-the-entire-application-interface",
+      "featureTitle": "Create bilingual language toggle supporting Hindi and English throughout the entire application interface",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/contexts/LanguageContext.tsx",
+        "frontend/src/i18n/translations.ts"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-display-shop-header-showing-mobile-care-shop-name-owner-name-niraj-and-whatsapp-contact-number-9942874035-prominently-at-the-top-of-the-application",
+      "featureTitle": "Display shop header showing 'Mobile Care' shop name, owner name 'Niraj', and WhatsApp contact number 9942874035 prominently at the top of the application",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/Header.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-repair-management-system-with-three-categories-display-repair-hardware-and-software",
+      "featureTitle": "Implement repair management system with three categories: Display Repair, Hardware, and Software",
+      "files": [
+        "frontend/src/components/RepairList.tsx",
+        "frontend/src/i18n/translations.ts"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-shop-owner-interface-with-full-access-to-add-edit-and-view-all-repair-records-and-manage-product-catalog",
+      "featureTitle": "Build shop owner interface with full access to add, edit, and view all repair records and manage product catalog",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/ProductList.tsx",
+        "frontend/src/i18n/translations.ts",
+        "frontend/src/pages/OwnerDashboard.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-customer-interface-allowing-customers-to-check-their-repair-status-by-entering-their-mobile-number",
+      "featureTitle": "Build customer interface allowing customers to check their repair status by entering their mobile number",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/i18n/translations.ts",
+        "frontend/src/pages/CustomerStatus.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-product-catalog-system-to-add-and-manage-mobile-accessories-and-phones-inventory",
+      "featureTitle": "Implement product catalog system to add and manage mobile accessories and phones inventory",
+      "files": [
+        "frontend/src/components/ProductList.tsx",
+        "frontend/src/i18n/translations.ts"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-7"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-design-mobile-responsive-interface-optimized-for-android-mobile-devices-with-a-professional-and-clean-visual-theme-appropriate-for-a-mobile-repair-shop",
+      "featureTitle": "Design mobile-responsive interface optimized for Android mobile devices with a professional and clean visual theme appropriate for a mobile repair shop",
+      "files": [
+        "frontend/src/components/Header.tsx",
+        "frontend/src/index.css",
+        "frontend/src/pages/CustomerStatus.tsx",
+        "frontend/src/pages/OwnerDashboard.tsx",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-8"
+      ],
+      "confidence": "high"
+    }
+  ]
+}
